@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Hajj Association - Dashboard Portal</title>
+  <!-- Load Tailwind CSS for responsive utility styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #0B1418;
+      color: #F3F6F7;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.4;
+        transform: scale(0.8);
+      }
+    }
+
+    .animate-pulse-dot {
+      animation: pulseDot 1.6s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#0B1418] text-[#F3F6F7] flex justify-center px-3.5 pt-4 pb-8">
+
+  <!-- Main Mobile-Responsive Container -->
+  <div class="w-full max-w-[440px] flex flex-col gap-4">
+
+    <!-- Top Header Card -->
+    <header class="bg-[#152227] border border-[#263940] rounded-[20px] px-4 py-3.5 flex items-center justify-between shadow-[0_10px_25px_rgba(0,0,0,0.35)]">
+      <div class="flex items-center gap-3">
+        <!-- Golden 'H' Badge -->
+        <div class="w-[42px] h-[42px] bg-[#E5BD42] text-[#14191B] font-extrabold text-xl rounded-xl flex items-center justify-center shrink-0 shadow-[0_4px_12px_rgba(229,189,66,0.25)]">
+          H
+        </div>
+        <div>
+          <h1 class="text-[17px] font-bold text-[#F3F6F7] leading-tight">Hajj Association</h1>
+          <p class="text-[12.5px] text-[#9BB0B7] mt-0.5">Dashboard Portal</p>
+        </div>
+      </div>
+      <!-- Step Indicator Pill -->
+      <div id="stepIndicator" class="bg-[#1B2C32] border border-[#3A4D39] text-[#E5BD42] text-[12.5px] font-semibold px-3.5 py-1.5 rounded-full whitespace-nowrap">
+        Step 1 of 2
+      </div>
+    </header>
+
+    <!-- Main Portal Card -->
+    <main class="bg-[#152227] border border-[#263940] rounded-[24px] overflow-hidden shadow-[0_16px_36px_rgba(0,0,0,0.45)] flex flex-col">
+
+      <!-- Hero Banner Section -->
+      <div class="relative w-full h-[255px] overflow-hidden bg-[#101D22]">
+        <!-- Dynamic Real Photography Image -->
+        <img id="heroPhoto" src="https://images.unsplash.com/photo-1713239060784-e6ed820a0715?auto=format&fit=crop&w=1000&q=80" alt="Hajj Association" class="w-full h-full object-cover block transition-opacity duration-300" />
+        <!-- Fallback SVG Artwork (shown automatically if image fails to load) -->
+        <div id="heroFallbackArtwork" class="hidden w-full h-full"></div>
+
+        <!-- Gradient Overlay -->
+        <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(to bottom, rgba(11, 20, 24, 0.28) 0%, rgba(11, 20, 24, 0.1) 45%, rgba(21, 34, 39, 0.96) 100%);"></div>
+
+        <!-- Hero Caption -->
+        <div class="absolute bottom-4 left-5 right-5 z-10">
+          <div id="heroEyebrow" class="text-[11px] font-bold tracking-[1.4px] uppercase text-[#E5BD42] mb-1">
+            WELCOME
+          </div>
+          <div id="heroTitle" class="text-[25px] font-extrabold text-white tracking-tight leading-tight">
+            Hajj Association
+          </div>
+        </div>
+      </div>
+
+      <!-- Card Body -->
+      <div class="px-5 pt-4 pb-6 flex flex-col gap-5">
+
+        <!-- Step 1: Welcome & Start View -->
+        <div id="stepOneView" class="flex flex-col gap-5">
+          <p class="text-center text-[15px] leading-relaxed text-[#D7E2E6] px-2 pt-1">
+            Welcome to the Hajj Association dashboard. Click on Start to begin your work.
+          </p>
+          <button type="button" id="startBtn" class="w-full bg-[#E5BD42] hover:bg-[#F0CA52] active:scale-[0.985] text-[#14191B] font-bold text-[17px] py-4 px-5 rounded-2xl flex items-center justify-center gap-2.5 shadow-[0_8px_24px_rgba(229,189,66,0.28)] transition cursor-pointer">
+            <span>Start</span>
+          </button>
+        </div>
+
+        <!-- Step 2: Screenshot & WhatsApp Verification View -->
+        <div id="stepTwoView" class="hidden flex-col gap-3.5">
+          <div class="bg-[#1B2B31] border border-[#E5BD42]/40 rounded-2xl p-4 flex flex-col gap-3.5">
+            <!-- Status Badge & Session ID -->
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 bg-[#E5BD42]/15 border border-[#E5BD42]/45 text-[#E5BD42] text-[11.5px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">
+                <span class="w-[7px] h-[7px] rounded-full bg-[#E5BD42] animate-pulse-dot"></span>
+                Pending Verification
+              </span>
+              <span id="sessionIdText" class="text-xs font-mono text-[#9BB0B7]">ID: HAJ-0000</span>
+            </div>
+
+            <!-- Main Verification Instruction -->
+            <div class="text-[15.5px] font-bold text-white leading-snug text-center bg-[#0B1418]/60 border border-dashed border-[#E5BD42]/45 rounded-xl py-3.5 px-3">
+              Take a screenshot of your dashboard and send on WhatsApp to start your work
+            </div>
+
+            <!-- WhatsApp & Timestamp Details -->
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="bg-[#0B1418]/50 border border-[#263940] rounded-[10px] px-2.5 py-2">
+                <div class="text-[#9BB0B7] text-[10.5px] uppercase tracking-wider mb-0.5">WhatsApp Number</div>
+                <div class="text-[#F3F6F7] font-semibold">+91 7003627046</div>
+              </div>
+              <div class="bg-[#0B1418]/50 border border-[#263940] rounded-[10px] px-2.5 py-2">
+                <div class="text-[#9BB0B7] text-[10.5px] uppercase tracking-wider mb-0.5">Check-In Time</div>
+                <div id="timestampText" class="text-[#F3F6F7] font-semibold">--:--</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Send on WhatsApp CTA -->
+          <a id="whatsappLink" href="https://wa.me/917003627046" target="_blank" rel="noopener noreferrer" class="w-full bg-[#E5BD42] hover:bg-[#F0CA52] active:scale-[0.985] text-[#14191B] font-bold text-[17px] py-4 px-5 rounded-2xl flex items-center justify-center gap-2.5 shadow-[0_8px_24px_rgba(229,189,66,0.28)] transition no-underline">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.188-1.359a9.927 9.927 0 0 0 4.843 1.258h.004c5.515 0 9.968-4.453 9.968-9.969 0-2.663-1.037-5.166-2.92-7.05A9.903 9.903 0 0 0 12.031 2zm5.822 14.269c-.246.693-1.432 1.326-1.984 1.409-.506.076-1.146.108-1.85-.115-.427-.135-.975-.317-1.678-.621-2.953-1.275-4.881-4.251-5.029-4.448-.147-.197-1.201-1.598-1.201-3.049 0-1.451.761-2.164 1.031-2.459.27-.295.59-.369.786-.369.197 0 .393.002.565.01.181.009.424-.069.663.506.246.591.836 2.041.909 2.189.074.148.123.32.025.517-.098.197-.147.32-.295.492-.147.172-.31.385-.442.517-.148.147-.302.307-.13.602.172.295.764 1.261 1.641 2.043 1.128 1.006 2.079 1.318 2.374 1.466.295.147.467.123.639-.074.172-.197.737-.861.934-1.156.197-.295.393-.246.663-.148.27.099 1.721.812 2.016.959.295.148.492.222.565.345.074.123.074.713-.172 1.406z"/>
+            </svg>
+            <span>Send on WhatsApp</span>
+          </a>
+
+          <!-- Secondary Actions: Copy Details & Back -->
+          <div class="flex gap-2.5">
+            <button type="button" id="copyBtn" class="flex-1 bg-[#1A2A30] border border-[#263940] hover:border-[#E5BD42] hover:text-[#E5BD42] text-[#F3F6F7] rounded-xl py-3 px-3 text-[13px] font-semibold transition cursor-pointer">
+              Copy Details
+            </button>
+            <button type="button" id="resetBtn" class="flex-1 bg-[#1A2A30] border border-[#263940] hover:border-[#E5BD42] hover:text-[#E5BD42] text-[#F3F6F7] rounded-xl py-3 px-3 text-[13px] font-semibold transition cursor-pointer">
+              Back
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Single primary photograph with automatic SVG fallback if the network image fails to load
+    const singlePhoto = {
+      eyebrow: "WELCOME",
+      title: "Hajj Association",
+      imgUrl: "https://images.unsplash.com/photo-1713239060784-e6ed820a0715?auto=format&fit=crop&w=1000&q=80",
+      fallbackSvg: `
+        <svg viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#35516B"/>
+              <stop offset="55%" stop-color="#6B8399"/>
+              <stop offset="100%" stop-color="#22323B"/>
+            </linearGradient>
+            <linearGradient id="tower1" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#E7DEC8"/>
+              <stop offset="50%" stop-color="#C9BCA0"/>
+              <stop offset="100%" stop-color="#9A8D73"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="450" fill="url(#sky1)"/>
+          <ellipse cx="220" cy="110" rx="160" ry="38" fill="#FFFFFF" opacity="0.14"/>
+          <ellipse cx="560" cy="85" rx="190" ry="45" fill="#FFFFFF" opacity="0.16"/>
+          <path d="M0 165 Q400 225 800 155" stroke="#1E2931" stroke-width="2" fill="none" opacity="0.65"/>
+          <path d="M0 190 Q400 245 800 180" stroke="#1E2931" stroke-width="1.5" fill="none" opacity="0.5"/>
+          <g transform="translate(185, 55)">
+            <rect x="20" y="75" width="26" height="320" fill="url(#tower1)"/>
+            <rect x="14" y="135" width="38" height="10" rx="2" fill="#B5A689"/>
+            <rect x="14" y="220" width="38" height="10" rx="2" fill="#B5A689"/>
+            <rect x="14" y="305" width="38" height="10" rx="2" fill="#B5A689"/>
+            <path d="M20 75 Q33 35 46 75 Z" fill="#E5BD42"/>
+            <line x1="33" y1="22" x2="33" y2="48" stroke="#E5BD42" stroke-width="3"/>
+            <circle cx="33" cy="20" r="4" fill="#E5BD42"/>
+          </g>
+          <g transform="translate(555, 42)">
+            <rect x="20" y="75" width="28" height="335" fill="url(#tower1)"/>
+            <rect x="13" y="138" width="42" height="10" rx="2" fill="#B5A689"/>
+            <rect x="13" y="225" width="42" height="10" rx="2" fill="#B5A689"/>
+            <rect x="13" y="310" width="42" height="10" rx="2" fill="#B5A689"/>
+            <path d="M20 75 Q34 32 48 75 Z" fill="#E5BD42"/>
+            <line x1="34" y1="18" x2="34" y2="45" stroke="#E5BD42" stroke-width="3"/>
+            <circle cx="34" cy="16" r="4" fill="#E5BD42"/>
+          </g>
+          <rect x="0" y="375" width="800" height="75" fill="#182429"/>
+        </svg>
+      `
+    };
+
+    let currentSessionId = "";
+    let currentCheckInTime = "";
+
+    const heroPhoto = document.getElementById("heroPhoto");
+    const heroFallbackArtwork = document.getElementById("heroFallbackArtwork");
+    const heroEyebrow = document.getElementById("heroEyebrow");
+    const heroTitle = document.getElementById("heroTitle");
+    const stepIndicator = document.getElementById("stepIndicator");
+    const stepOneView = document.getElementById("stepOneView");
+    const stepTwoView = document.getElementById("stepTwoView");
+    const sessionIdText = document.getElementById("sessionIdText");
+    const timestampText = document.getElementById("timestampText");
+    const whatsappLink = document.getElementById("whatsappLink");
+    const copyBtn = document.getElementById("copyBtn");
+
+    function renderSinglePhoto() {
+      heroFallbackArtwork.classList.add("hidden");
+      heroPhoto.classList.remove("hidden");
+      heroPhoto.alt = singlePhoto.title;
+      heroPhoto.onerror = () => {
+        heroPhoto.classList.add("hidden");
+        heroFallbackArtwork.innerHTML = singlePhoto.fallbackSvg;
+        heroFallbackArtwork.classList.remove("hidden");
+      };
+      heroPhoto.src = singlePhoto.imgUrl;
+      heroEyebrow.textContent = singlePhoto.eyebrow;
+      heroTitle.textContent = singlePhoto.title;
+    }
+
+    document.getElementById("startBtn").addEventListener("click", () => {
+      const randomDigits = Math.floor(1000 + Math.random() * 9000);
+      currentSessionId = `HAJ-${randomDigits}`;
+
+      const now = new Date();
+      currentCheckInTime = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) +
+        " • " +
+        now.toLocaleDateString([], { day: "2-digit", month: "short", year: "numeric" });
+
+      sessionIdText.textContent = `ID: ${currentSessionId}`;
+      timestampText.textContent = currentCheckInTime;
+      stepIndicator.textContent = "Step 2 of 2";
+
+      const message = encodeURIComponent(
+        `Assalamu Alaikum,\nHajj Association Dashboard Work Check-In\nSession ID: ${currentSessionId}\nTime: ${currentCheckInTime}\n(Attaching dashboard screenshot to start work)`
+      );
+      whatsappLink.href = `https://wa.me/917003627046?text=${message}`;
+
+      stepOneView.classList.add("hidden");
+      stepTwoView.classList.remove("hidden");
+      stepTwoView.classList.add("flex");
+    });
+
+    copyBtn.addEventListener("click", () => {
+      const textToCopy = `Hajj Association Work Check-In | Session ID: ${currentSessionId} | Time: ${currentCheckInTime} | WhatsApp: +91 7003627046`;
+      const tempInput = document.createElement("textarea");
+      tempInput.value = textToCopy;
+      tempInput.setAttribute("readonly", "");
+      tempInput.style.position = "absolute";
+      tempInput.style.left = "-9999px";
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand("copy");
+      } catch (e) {}
+      document.body.removeChild(tempInput);
+      copyBtn.textContent = "Copied!";
+      setTimeout(() => { copyBtn.textContent = "Copy Details"; }, 2000);
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      stepTwoView.classList.add("hidden");
+      stepTwoView.classList.remove("flex");
+      stepOneView.classList.remove("hidden");
+      stepIndicator.textContent = "Step 1 of 2";
+    });
+
+    renderSinglePhoto();
+  </script>
+</body>
+</html>
